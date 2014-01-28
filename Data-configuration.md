@@ -109,7 +109,9 @@ mapguide-rest currently provides the following adapters
 
  * **FeatureSetXml** provides XML representations of features in your configured Feature Source
     * Supported methods: **GET**, **POST**, **PUT** and **DELETE**
- * **FeatureSetGeoJson** providers a GeoJSON representation of features in your configured Feature Source
+ * **FeatureSetGeoJson** provides a GeoJSON representation of features in your configured Feature Source
     * Supported methods: **GET**
- * **MapImage** providers a image-based representation of features in your configured Feature Source
+ * **MapImage** provides a image-based representation of features in your configured Feature Source
+    * Supported methods: **GET**
+ * **Template** provides a template-driven representation of features in your configured Feature Source. Templates use the [Smarty template engine](http://www.smarty.net/)
     * Supported methods: **GET**
