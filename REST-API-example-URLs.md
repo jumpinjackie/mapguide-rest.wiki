@@ -110,15 +110,6 @@ Get the WKT of the coordinate system (EPSG:4326)
 
     GET http://localhost/mapguide/rest/coordsys/epsg/4326/wkt
 
-Get the mentor code of the coordinate system wkt
-
-    GET http://localhost/mapguide/rest/coordsys/tomentor/GEOGCS["LL84",DATUM["WGS84",SPHEROID["WGS84",6378137.000,298.25722293]],PRIMEM["Greenwich",0],UNIT["Degree",0.01745329251994]]
-
-Get the epsg code of the coordinate system wkt
-
-    GET http://localhost/mapguide/rest/coordsys/toepsg/GEOGCS["LL84",DATUM["WGS84",SPHEROID["WGS84",6378137.000,298.25722293]],PRIMEM["Greenwich",0],UNIT["Degree",0.01745329251994]]
-
-
 Site APIs
 ---------
 
