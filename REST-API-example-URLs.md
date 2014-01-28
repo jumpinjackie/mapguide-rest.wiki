@@ -42,11 +42,11 @@ Describe Feature Schema (SHP_Schema) of Library://Samples/Sheboygan/Data/Parcels
 
 List class names under the Feature Schema (SHP_Schema) of Library://Samples/Sheboygan/Data/Parcels.FeatureSource
 
-    GET http://localhost/mapguide/rest/library/Samples/Sheboygan/Data/Parcels.FeatureSource/schema/SHP_Schema/classes
+    GET http://localhost/mapguide/rest/library/Samples/Sheboygan/Data/Parcels.FeatureSource/classes/SHP_Schema
 
 Describe Class Definition (SHP_Schema:Parcels) of Library://Samples/Sheboygan/Data/Parcels.FeatureSource
 
-    GET http://localhost/mapguide/rest/library/Samples/Sheboygan/Data/Parcels.FeatureSource/schema/SHP_Schema/Parcels
+    GET http://localhost/mapguide/rest/library/Samples/Sheboygan/Data/Parcels.FeatureSource/classdef/SHP_Schema/Parcels
 
 List registered FDO providers
 
@@ -64,8 +64,8 @@ Get the available connection values for the SDF connection property (ReadOnly)
 
     GET http://localhost/mapguide/rest/providers/OSGeo.SDF/connectvalues/ReadOnly
 
-Feature Service APIs - CRUD
----------------------------
+Feature Service APIs - Querying
+-------------------------------
 
 Return first 1000 features from (SHP_Schema:Parcels) in Library://Samples/Sheboygan/Data/Parcels.FeatureSource
 
@@ -82,6 +82,13 @@ Return first 1000 features with restricted list of properties from (SHP_Schema:P
 Return first 1000 features from (SHP_Schema:Parcels) in Library://Samples/Sheboygan/Data/Parcels.FeatureSource transformed to WGS84.PseudoMercator (the Google/Bing/OSM coordinate syste,)
 
     GET http://localhost/mapguide/rest/library/Samples/Sheboygan/Data/Parcels.FeatureSource/features/SHP_Schema/Parcels?maxfeatures=1000&transformto=WGS84.PseudoMercator
+
+Tile APIs
+---------
+
+Get tile from group "Base Layer Group" at (col: 0, row: 1) at scale index 7
+
+    GET http://localhost/mapguide/rest/library/Samples/Sheboygan/MapsTiled/Sheboygan.MapDefinition/tile/Base%20Layer%20Group/7/0/1
 
 Coordinate System APIs
 ----------------------
