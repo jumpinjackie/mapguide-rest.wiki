@@ -2,9 +2,9 @@ The REST API provides REST-ful access to various parts of the MapGuide API. Belo
 
 mapguide-rest also provides HTML representations of the various APIs allowing you to "explore" all aspects of the REST API.
 
-Site Repository: `http://localhost/mapguide/rest/library/list.html`
-FDO Provider Registry: `http://localhost/mapguide/rest/providers.html`
-Coordinate System Catalog: `http://localhost/mapguide/rest/coordsys/categories.html`
+* Site Repository: `http://localhost/mapguide/rest/library/list.html`
+* FDO Provider Registry: `http://localhost/mapguide/rest/providers.html`
+* Coordinate System Catalog: `http://localhost/mapguide/rest/coordsys/categories.html`
 
 Resource Service APIs
 ---------------------
