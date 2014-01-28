@@ -97,6 +97,8 @@ Get tile from group "Base Layer Group" at (col: 0, row: 1) at scale index 7 of `
 
     GET http://localhost/mapguide/rest/library/Samples/Sheboygan/MapsTiled/Sheboygan.MapDefinition/tile/Base%20Layer%20Group/7/0/1
 
+NOTE: 304 HTTP caching will be applied if the REST extension can physically access the tile caches of the MapGuide Server and the REST extension configuration correctly points to the root directory where MapGuide Server creates its tile caches.
+
 Coordinate System APIs
 ----------------------
 
