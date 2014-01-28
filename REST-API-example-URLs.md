@@ -86,7 +86,7 @@ Return first 1000 features from (SHP_Schema:Parcels) in Library://Samples/Sheboy
 Tile APIs
 ---------
 
-Get tile from group "Base Layer Group" at (col: 0, row: 1) at scale index 7
+Get tile from group "Base Layer Group" at (col: 0, row: 1) at scale index 7 of `Library://Samples/Sheboygan/MapsTiled/Sheboygan.MapDefinition`
 
     GET http://localhost/mapguide/rest/library/Samples/Sheboygan/MapsTiled/Sheboygan.MapDefinition/tile/Base%20Layer%20Group/7/0/1
 
