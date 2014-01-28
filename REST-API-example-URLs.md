@@ -83,6 +83,13 @@ Return first 1000 features from (SHP_Schema:Parcels) in Library://Samples/Sheboy
 
     GET http://localhost/mapguide/rest/library/Samples/Sheboygan/Data/Parcels.FeatureSource/features/SHP_Schema/Parcels?maxfeatures=1000&transformto=WGS84.PseudoMercator
 
+Rendering Service APIs
+----------------------
+
+Render a 1024x768 PNG image of Library://Samples/Sheboygan/Maps/Sheboygan.MapDefinition at (-87.73, 43.74) at scale of 12000 with 96 DPI
+
+    GET http://localhost/mapguide/rest/library/Samples/Sheboygan/Maps/Sheboygan.MapDefinition/image.png?x=-87.73&y=43.74&scale=12000&width=1024&height=768&dpi=96
+
 Tile APIs
 ---------
 
