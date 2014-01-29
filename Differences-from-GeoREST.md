@@ -8,4 +8,3 @@ The Data Configuration component of mapguide-rest provides [GeoREST](http://geor
   * OData
   * FDO XML Schema
   * GeoRSS
-  * CSV
