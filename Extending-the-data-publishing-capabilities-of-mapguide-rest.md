@@ -1,9 +1,77 @@
 The data publishing component of mapguide-rest offers the following extension points.
 
 * Custom REST Adapter
-* Custom Geometry renderer
+* Custom Geometry formatter
 
 Each one is described in more detail below
 
 # Custom REST Adapter
-# Custom Geometry renderer
+
+To support custom representations of your configured data source, you can either design your own templates for use with the template adapter, or create your own adapter derived from MgRestAdapter or MgFeatureRestAdapter and override the necessary methods. 
+
+MgFeatureRestAdapter inherits from MgRestAdapter and simplifies most of the feature query plumbing meaning most of your implementation work is handling the various stages of MgReader output:
+
+ * Outputting any content before MgReader iteration
+ * Determining if MgReader iteration should continue (eg. A MaxCount has been applied on the result and we've iterated up to this number)
+ * Outputting any content on the current feature of the MgReader
+ * Outputting any content after MgReader iteration
+
+If you require more fine-grained control, then it is best to inherit from MgRestAdapter instead.
+
+To make this new adapter known to mapguide-rest and your configuration files, edit index.php, require your adapter implementation source and add a line to register your new adapter into the DI container.
+
+```
+require_once "path/to/myrestadapter.php";
+...
+$app->container->MyAdapterName = function() use ($app) {
+    return new MyRestAdapter($app, 
+                             $app->container->MgSiteConnection,
+                             $app->container->FeatureSource,
+                             $app->container->FeatureClass, 
+                             $app->container->AdapterConfig,
+                             $app->container->ConfigPath);
+});
+```
+
+You can now instruct your configured representation to use this adapter
+
+```
+{
+    "myextension": {
+        "Adapter": "MyAdapterName",
+        "Methods": {
+            ... method-specific configuration options ...
+        }
+    }
+}
+```
+
+# Custom Geometry formatter
+
+By default, output of any geometry property of a model in a template (via the template adapter) will use the WKT representation of the geometry.
+
+ie. `{$model->Geometry}` will output its WKT text
+
+You can choose a format for the geometry by using the GeometryAsType() helper method
+
+`{$model->GeometryAsType("GeomGeoJSON")}`
+
+Out of the box, the following formatters are provided:
+
+* GeomWKT
+* GeomGeoJSON
+* GeomKML
+
+If you desire a custom format, you can write your own by creating a class that derives from MgGeometryOutputFormatter and overriding the appropriate methods. To make this custom formatter known to mapguide-rest and any templates, register it with the DI container just like you would with a custom adapter
+
+```
+require_once "path/to/mycustomformatter.php";
+...
+$app->container->GeomCustom = function() {
+    return new MyCustomGeomFormatter();
+};
+```
+
+Then from the template, calling GeometryAsType and passing in the name of your custom formatter will use that registered formatter to output the geometry representation into the template
+
+`{$model->GeometryAsType("GeomCustom")}`
