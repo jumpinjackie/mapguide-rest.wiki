@@ -4,3 +4,4 @@ Welcome to the mapguide-rest wiki!
 * [Differences from GeoREST](Differences-from-GeoREST)
 * [Example REST API URLs](REST-API-example-URLs)
 * [Adapter Documentation](Adapter-Documentation)
+* [Extending data publishing](Extending-the-data-publishing-capabilities-of-mapguide-rest)
