@@ -50,11 +50,13 @@ You can now instruct your configured representation to use this adapter
 
 By default, output of any geometry property of a model in a template (via the template adapter) will use the WKT representation of the geometry.
 
-ie. `{$model->Geometry}` will output its WKT text
+ie. `{$model->Geometry}` will output its WKT text.
 
 You can choose a format for the geometry by using the GeometryAsType() helper method
 
 `{$model->GeometryAsType("Geometry", "GeomGeoJSON")}`
+
+The above `{$model->Geometry}` expression is equivalent to `{$model->GeometryAsType("Geometry", "GeomWKT")}`
 
 Out of the box, the following formatters are provided:
 
