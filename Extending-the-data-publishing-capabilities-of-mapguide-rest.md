@@ -54,7 +54,7 @@ ie. `{$model->Geometry}` will output its WKT text
 
 You can choose a format for the geometry by using the GeometryAsType() helper method
 
-`{$model->GeometryAsType("GeomGeoJSON")}`
+`{$model->GeometryAsType("Geometry", "GeomGeoJSON")}`
 
 Out of the box, the following formatters are provided:
 
@@ -74,4 +74,4 @@ $app->container->GeomCustom = function() {
 
 Then from the template, calling GeometryAsType and passing in the name of your custom formatter will use that registered formatter to output the geometry representation into the template
 
-`{$model->GeometryAsType("GeomCustom")}`
+`{$model->GeometryAsType("Geometry", "GeomCustom")}`
