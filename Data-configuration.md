@@ -117,3 +117,5 @@ mapguide-rest currently provides the following adapters
     * Supported methods: **GET**
  * **Template** provides a template-driven representation of features in your configured Feature Source. Templates use the [Smarty template engine](http://www.smarty.net/)
     * Supported methods: **GET**
+
+See [Adapter Documentation](Adapter-Documentation) for information about adapter-specific configuration options.
