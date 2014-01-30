@@ -46,6 +46,8 @@ You can now instruct your configured representation to use this adapter
 }
 ```
 
+For an example of a simple read-only REST adapter, check out the source for the [CSV adapter](https://github.com/jumpinjackie/mapguide-rest/blob/master/app/adapters/csvadapter.php)
+
 # Custom Geometry formatter
 
 By default, output of any geometry property of a model in a template (via the template adapter) will use the WKT representation of the geometry.
