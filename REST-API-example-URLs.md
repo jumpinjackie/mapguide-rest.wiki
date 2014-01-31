@@ -90,6 +90,12 @@ Render a 1024x768 PNG image of Library://Samples/Sheboygan/Maps/Sheboygan.MapDef
 
     GET http://localhost/mapguide/rest/library/Samples/Sheboygan/Maps/Sheboygan.MapDefinition/image.png?x=-87.73&y=43.74&scale=12000&width=1024&height=768&dpi=96
 
+Mapping Service APIs
+--------------------
+
+Get the icon for Library://Samples/Sheboygan/Layers/Islands.LayerDefinition at scale 8000 for the **1st** theme category of the area style (Area = 3) in PNG format
+
+    GET http://localhost/mapguide/rest/library/Samples/Sheboygan/Layers/Islands.LayerDefinition/legend/8000/3/0/icon.png
 Tile APIs
 ---------
 
