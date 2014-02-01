@@ -171,7 +171,7 @@ The MapImage adapter provides a rendered map image representation of published s
 
 # Template Adapter Options
 
-The Template adapter provides a user-defined representation of published spatial data. Users define their representation through templates that will be rendered by the [Smarty Template Engine](http://www.smarty.net).
+The Template adapter provides a user-defined representation of published spatial data. Users define their representation through templates that will be rendered by the [Smarty Template Engine](http://www.smarty.net). The Template adapter only supports GET operations.
 
 ## GET Method Options
 
