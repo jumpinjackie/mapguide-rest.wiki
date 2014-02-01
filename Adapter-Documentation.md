@@ -196,10 +196,54 @@ Users must define 4 templates to handle the various possible outputs of a templa
 
 ### "Many" template notes
 
+The many template is provided the following variables:
+
+ * `$model` which is a forward-only iterator with the following methods:
+   * `Next()`: Advances the iterator to the next feature
+   * `Current()`: Returns the current feature. See the "Single" template notes for the API provided by this feature.
+
+The expected pattern of a many template is as follows:
+
+```
+<header content before iterating the features>
+{while $model->Next()}
+{assign var=feature value=$model->Current()}
+<output content for $feature>
+{/while}
+<footer content>
+```
+
 ### "Single" template notes
+
+The single template is provided the following variables:
+
+ * `$model` which represents the feature. Feature properties are accessed by `$model->PROPERTY_NAME` notation. No null property value checking is required. Null property values are automatically coerced into empty strings. In addition to property access, the `$model` variable provides the following methods:
+   * `DateTimeAsType($propertyName, $formatterName)`: Outputs the DateTime property using the name of the given DateTime formatter. The following DateTime formatters are available:
+      * `DateDefault`: Outputs the result of MgDateTime::ToString(). This is the default format used if using the `$model->DATETIME_PROPERTY_NAME` expression.
+      * `DateDMY`: Outputs the MgDateTime property in `dd/mm/yyyy` format
+      * `DateMDY`: Outputs the MgDateTime property in `mm/dd/yyyy` format
+      * `DateISO9601`: Outputs the MgDateTime property in `yyyy-mm-dd` format
+      * `DateDMYFull`: Outputs the MgDateTime property in `dd/mm/yyyy hh:mm:ss` format
+      * `DateMDYFull`: Outputs the MgDateTime property in `mm/dd/yyyy hh:mm:ss` format
+      * `DateISO9601Full`: Outputs the MgDateTime property in `yyyy-mm-dd hh:mm:ss` format
+      * `DateAtom`: Outputs the MgDateTime property in `yyyy-mm-ddThh:mm:ssZ` format. Suitable for use in Atom feeds.
+  * `GeometryAsType($geometryName, $formatterName)`: Outputs the geometry value using the name of the given geometry formatter. The following Geometry formatters are available:
+      * `GeomWKT`: Outputs the Geometry in Well-Known Text (WKT) format. This is the default formatter used if using the `$model->GEOMETRY_PROPERTY_NAME` expression
+      * `GeomKML`: Outputs the Geometry as a fragment of KML. The template author is still responsible for authoring the surrounding KML content.
+      * `GeomRSSSimple`: Outputs the Geometry as a simple GeoRSS geometry fragment. The template author is still responsible for authoring the surrounding RSS content.
+      * `GeomRSSGml`:  Outputs the Geometry as a GeoRSS GML fragment. The template author is still responsible for authoring the surrounding RSS content.
+      * `GeomGml`: Outputs the Geometry as a GML fragment. The template author is still responsible for authoring the surrounding GML content.
+
+If none of the above date and geometry formatters satisfy your templating requirements, you can write your own date and geometry formatters. See [Extending the data publishing capabilities](Extending-the-data-publishing-capabilities) for more details.
 
 ### "None" template notes
 
+The none template is provided with the following variables:
+
+ * `$ID`: Which represents the ID value which none of the features in the configured data source match.
+
 ### "Error" template notes
 
-### Geometry and Date formatters
+The error template is provided with the following variables:
+
+ * `$error`: Which represents the caught exception that occurred during querying or template processing.
