@@ -233,8 +233,50 @@ The single template is provided the following variables:
       * `GeomRSSSimple`: Outputs the Geometry as a simple GeoRSS geometry fragment. The template author is still responsible for authoring the surrounding RSS content.
       * `GeomRSSGml`:  Outputs the Geometry as a GeoRSS GML fragment. The template author is still responsible for authoring the surrounding RSS content.
       * `GeomGml`: Outputs the Geometry as a GML fragment. The template author is still responsible for authoring the surrounding GML content.
+ * `$related` which represents a collection of iterators of related features. The `$related` variable provides the following methods:
+    * `GetRelation($relationName)` returns a feature iterator for the given relation. This feature iterator has the same API as the `$model` iterator in the "Many" template. See **Related data for "Single" templates** below for more information.
 
 If none of the above date and geometry formatters satisfy your templating requirements, you can write your own date and geometry formatters. See [Extending the data publishing capabilities](Extending-the-data-publishing-capabilities) for more details.
+
+### Related data for "Single" templates
+
+Relations are defined, through the `Relations` component of the method configuration. Each relation is keyed by name and requires the following information:
+
+ * **Source**: The Feature Source and Feature Class where the related data exists
+ * **KeyMap**: Defines the mapping of the source identity property with the property of the feature class defined above.
+
+For example, a "Single" template for a property feature may want to pull in related assessments for that property, the configuration to allow for related assessments to be shown would looks something like this:
+
+```
+"GET": {
+    ...
+    "Templates": { ... },
+    "Relations": {
+        "Assessments": {
+            "Source": {
+                "FeatureSource": "Library://Data/AssessmentsDB.FeatureSource",
+                "FeatureClass": "dbo:Assessments"
+            },
+            "KeyMap": {
+                "AssessmentID": "ID"
+            }
+        }
+    }
+}
+```
+
+Where `AssessmentID` is the "foreign key" property in your configured Feature Class, and `ID` is the same property in your related Feature Class.
+
+Once such a relationship is set up, you can access related data through the `$related` variable like so:
+
+```
+<output properties of $model>
+{assign var=assessments value=$related->GetRelation("Assessments")}
+{while $assessments->Next()}
+{assign var=asmnt value=$assessments->Current()}
+<output properties of $asmnt>
+{/while}
+```
 
 ### "None" template notes
 
