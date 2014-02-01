@@ -2,6 +2,7 @@ The data publishing component of mapguide-rest offers the following extension po
 
 * Custom REST Adapter
 * Custom Geometry formatter
+* Custom Date formatter
 
 Each one is described in more detail below
 
@@ -64,6 +65,9 @@ Out of the box, the following formatters are provided:
 
 * GeomWKT
 * GeomKML
+* GeomGml
+* GeomRSSSimple
+* GeomRSSGml
 
 If you desire a custom format, you can write your own by creating a class that derives from MgGeometryOutputFormatter and overriding the `OutputGeom($geom)` method and implement the necessary logic to output your content given the input `MgGeometry` instance. 
 
@@ -80,3 +84,42 @@ $app->container->GeomCustom = function() {
 Then from the template, calling GeometryAsType and passing in the name of your custom formatter will use that registered formatter to output the geometry representation into the template
 
 `{$model->GeometryAsType("Geometry", "GeomCustom")}`
+
+# Custom Date formatter
+
+By default, output of any DateTime property of a model in a template (via the template adapter) will use the FDO string representation of the geometry.
+
+ie. `{$model->DateProperty}` will output the FDO string representation of the DateTime
+
+You can choose a format for the geometry by using the DateTimeAsType() helper method
+
+`{$model->DateTimeAsType("DateProperty", "DateISO9601")}`
+
+The above `{$model->DateProperty}` expression is equivalent to `{$model->DateTimeAsType("DateProperty", "DateDefault")}`
+
+Out of the box, the following formatters are provided:
+
+* DateDefault
+* DateDMY
+* DateMDY
+* DateISO9601
+* DateDMYFull
+* DateMDYFull
+* DateISO9601Full
+* DateAtom
+
+If you desire a custom format, you can write your own by creating a class that derives from MgDateTimeOutputFormatter and overriding the `OutputDateTime($dateTime)` method and implement the necessary logic to output your content given the input `MgDateTime` instance. 
+
+To make this custom formatter known to mapguide-rest and any templates, register it with the DI container just like you would with a custom adapter
+
+```
+require_once "path/to/mycustomdateformatter.php";
+...
+$app->container->DateCustom = function() {
+    return new MyCustomDateFormatter();
+};
+```
+
+Then from the template, calling GeometryAsType and passing in the name of your custom formatter will use that registered formatter to output the geometry representation into the template
+
+`{$model->DateTimeAsType("DateProperty", "DateCustom")}`
