@@ -6,6 +6,8 @@ mapguide-rest also provides HTML representations of the various APIs allowing yo
 * FDO Provider Registry: `http://localhost/mapguide/rest/providers.html`
 * Coordinate System Catalog: `http://localhost/mapguide/rest/coordsys/categories.html`
 
+**NOTE**: For any PUT and DELETE requests shown below, you can use POST with `X-HTTP-Method-Override` set to `PUT` or `DELETE` if your web server does not allow the use of PUT and DELETE.
+
 Resource Service APIs
 ---------------------
 
