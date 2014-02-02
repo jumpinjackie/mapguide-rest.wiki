@@ -6,6 +6,10 @@ The following options below apply to any REST adapter.
 
 * **MaxCount**: Applies a limit on the number of features to render in the response for the representation. If a filter would restrict the number of features returned, the value defined here will still override it. 
 
+## Optional GET request parameters
+
+* **filter**: Specifies a FDO filter string to be applied to the query used to produce the result set for your representation.
+
 # FeatureSetXml Adapter Options
 
 The FeatureSetXml adapter provides an XML representation of published spatial data. The XML follows the same FeatureSet XML schema of features returned by the mapagent in MapGuide.
@@ -170,6 +174,13 @@ The MapImage adapter provides a rendered map image representation of published s
  * **ImageFormat**: Optional. Specifies the image format of the rendered map. Valid values are: `PNG`, `PNG8`, `GIF` and `JPG`. Defaults to `PNG` if not specified.
  * **ZoomFactor**: Specifies how much to multiply the extents of the bounding box of selected features to give the rendered image some extra "padding" with respect to the selected features inside it.
  * **ViewScale**: Specifies a specific scale at which to render the map and its selected features. If specified, zoom extent calculation is skipped and the value of **ZoomFactor** if specified, does nothing. This is useful for selected point features, where calculated extents are empty resulting in a calculated scale of 0.
+
+## Optional GET request parameters
+
+* **width**: Specifies the width of the image to be rendered. The default if not specified is **300**
+* **height**: Specifies the height of the image to be rendered. The default if not specified is **200**
+* **dpi**: Specifies the DPI of the image to be rendered. The default if not specified is **96**
+* **scale**: Specifies the scale of the image to be rendered. Overrides the **ViewScale** configuration value if specified.
 
 # Template Adapter Options
 
