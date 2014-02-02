@@ -218,6 +218,8 @@ The many template is provided the following variables:
  * `$model` which is a forward-only iterator with the following methods:
    * `Next()`: Advances the iterator to the next feature
    * `Current()`: Returns the current feature. See the "Single" template notes for the API provided by this feature.
+ * `$currentPage` which returns the current page number. This is based on the value of the `page` request parameter. Use this variable in conjunction with `$maxPages` to build "Previous" and "Next' page links in your "many" template.
+ * `$maxPages` which returns the maximum number of pages. This returns -1 for un-bounded and paginated result sets. Use this variable in conjunction with `$maxPages` to build "Previous" and "Next' page links in your "many" template.
 
 The expected pattern of a many template is as follows:
 
