@@ -58,17 +58,20 @@ The **xml** representation is handled by the **FeatureSetXml** adapter. It is co
 
 mapguide-rest uses the relative location of your restcfg.json files as a means of accessing that particular data source in a REST-ful manner.
 
+Any url under http://localhost/mapguide/rest/data is considered a data URL and whatever follows it will be used to locate the matching restcfg.json and process the matching representation.
+
 Consider the following folder structure. Assume all these configuration files have an XML representation configured with **GET** method access.
 
 ```
 conf
-    infrastructure
-        water
-            restcfg.json  
-        sewer
+    data
+        infrastructure
+            water
+                restcfg.json  
+            sewer
+                restcfg.json
+        property
             restcfg.json
-    property
-        restcfg.json
 ```
 
 Assuming the REST extension is accessible from http://localhost/mapguide/rest
