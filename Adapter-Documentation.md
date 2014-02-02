@@ -5,6 +5,8 @@ The following options below apply to any REST adapter.
 ## GET Method Options
 
 * **MaxCount**: Applies a limit on the number of features to render in the response for the representation. If a filter would restrict the number of features returned, the value defined here will still override it. 
+* **Properties**: An array of property names that will be applied to the query. By default, a query will include values for all properties in a feature class, setting this property will only cause values of the properties in this list to be returned in the query result. If you do apply an explicit property list, be sure to also include the name of the geometry property, otherwise representations that rely on the geometry property of the feature class will fail to render.
+* **ComputedProperties**: An object of key-value pairs defining computed properties to include in the query result. The key is the name (alias) of the computed property. The value is the FDO expression for the computed property.
 
 ## Optional GET request parameters
 
