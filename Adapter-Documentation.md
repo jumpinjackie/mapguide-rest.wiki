@@ -24,6 +24,8 @@ The FeatureSetXml adapter supports GET, POST, PUT and DELETE methods. Methods wh
 }
 ```
 
+**NOTE**: For any PUT and DELETE requests shown below, you can use POST with `X-HTTP-Method-Override` set to `PUT` or `DELETE` if your web server does not allow the use of PUT and DELETE.
+
 ## GET Method Options
 
 
