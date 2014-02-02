@@ -7,6 +7,7 @@ The following options below apply to any REST adapter.
 * **MaxCount**: Applies a limit on the number of features to render in the response for the representation. If a filter would restrict the number of features returned, the value defined here will still override it. 
 * **Properties**: An array of property names that will be applied to the query. By default, a query will include values for all properties in a feature class, setting this property will only cause values of the properties in this list to be returned in the query result. If you do apply an explicit property list, be sure to also include the name of the geometry property, otherwise representations that rely on the geometry property of the feature class will fail to render.
 * **ComputedProperties**: An object of key-value pairs defining computed properties to include in the query result. The key is the name (alias) of the computed property. The value is the FDO expression for the computed property.
+* **TransformTo**: Specifies the CS-Map code of the Coordinate System to transform any geometries into. This property only has an effect on representations where a feature's geometry is outputted. For example, this setting has no effect on the MapImage adapter as it only collects the unique identifiers of every feature (to build a selection set for rendering the map) and does nothing with the geometries.
 
 ## Optional GET request parameters
 
