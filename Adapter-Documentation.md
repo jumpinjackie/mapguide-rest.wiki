@@ -13,6 +13,7 @@ The following options below apply to any REST adapter.
 ## Optional GET request parameters
 
 * **filter**: Specifies a FDO filter string to be applied to the query used to produce the result set for your representation.
+* **bbox**: Specifies a bounding box filter to be applied to the query used to produce the result set for your representation. It complements the **filter** parameter if specified (ie. The spatial filter is logically-AND combined with the filter)
 
 # FeatureSetXml Adapter Options
 
