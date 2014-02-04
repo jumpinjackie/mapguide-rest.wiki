@@ -1,4 +1,4 @@
-The data configurations are stored in each **restcfg.json** file in the **conf** folder or subfolders within.
+The data configurations are stored in each **restcfg.json** file in the **conf/data** folder or subfolders within.
 
 # restcfg.json
 
