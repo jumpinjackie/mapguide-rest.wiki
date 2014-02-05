@@ -309,6 +309,6 @@ The none template is provided with the following variables:
 The error template is provided with the following variables:
 
  * `$error`: Which represents the caught exception that occurred during querying or template processing. It contains the following properties:
-   * `$code`: The exception class name. For MapGuide exceptions, this is the MgException-derived class name in lower case, for regular PHP Exceptions, this is the class name as declared.
-   * `$message`: The exception message.
-   * `$stack`: The exception stack trace. For MgException-derived exceptions, this includes the Server and PHP portions of the stack trace.
+   * `code`: The exception class name. For MapGuide exceptions, this is the MgException-derived class name in lower case, for regular PHP Exceptions, this is the class name as declared.
+   * `message`: The exception message.
+   * `stack`: The exception stack trace. For MgException-derived exceptions, this includes the Server and PHP portions of the stack trace.
