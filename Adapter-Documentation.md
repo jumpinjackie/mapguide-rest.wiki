@@ -312,3 +312,42 @@ The error template is provided with the following variables:
    * `code`: The exception class name. For MapGuide exceptions, this is the MgException-derived class name in lower case, for regular PHP Exceptions, this is the class name as declared.
    * `message`: The exception message.
    * `stack`: The exception stack trace. For MgException-derived exceptions, this includes the Server and PHP portions of the stack trace.
+
+### Linking to external assets (js/css/etc)
+
+For all of the template types, a `$helper` variable is injected that provides a `GetAssetPath($relPath)` method. By passing a path to a given asset that is relative to the `/assets` directory of the mapguide-rest root directory, the absolute URL of that asset will be returned.
+
+Consider the following asset structure
+
+```
+/assets
+    /common
+        /css
+            bootstrap.css
+        /js
+            jquery.js
+            bootstrap.js
+    /sheboygan
+        /property
+            /css
+                style.css
+            /js
+                many.js
+```
+
+To reference these assets in a HTML template, you would provide the following relative paths.
+
+```
+<!DOCTYPE html>
+<html>
+    <head>
+        <link rel="stylesheet" href="{$helper->GetAssetPath('common/css/bootstrap.css')}" />
+        <link rel="stylesheet" href="{$helper->GetAssetPath('sheboygan/property/css/style.css')}" />
+        <script type="text/javascript" src="{$helper->GetAssetPath('common/js/jquery.js')}"></script>
+        <script type="text/javascript" src="{$helper->GetAssetPath('common/js/bootstrap.js')}"></script>
+        <script type="text/javascript" src="{$helper->GetAssetPath('sheboygan/property/js/many.js')}"></script>
+    </head>
+    <body>
+    </body>
+</html>
+```
