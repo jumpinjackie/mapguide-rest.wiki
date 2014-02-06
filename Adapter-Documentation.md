@@ -315,7 +315,11 @@ The error template is provided with the following variables:
 
 ### Linking to external assets (js/css/etc)
 
-For all of the template types, a `$helper` variable is injected that provides a `GetAssetPath($relPath)` method. By passing a path to a given asset that is relative to the `/assets` directory of the mapguide-rest root directory, the absolute URL of that asset will be returned.
+If you wish to include JS and CSS with your HTML templates, or to provide links to static assets for other templates, you cannot put expect such files in the same directory in your templates and expect that they will be loaded properly with relative URLs in `<link>` and/or `<script>` tags.
+
+This is because any URL under `http://servername:port/mapguide/rest/data` is reserved for use by the data publishing framework and any URL parts after that is used to resolve the location of `restcfg.json` and determining the appropriate adapter for handling the given URL.
+
+To solve this problem, a `$helper` variable is injected for all of the template types that provides a `GetAssetPath($relPath)` method. By passing a path to a given asset that is relative to the `/assets` directory of the mapguide-rest root directory, the absolute URL of that asset will be returned.
 
 Consider the following asset structure
 
