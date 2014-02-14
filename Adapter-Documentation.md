@@ -35,6 +35,16 @@ The FeatureSetXml adapter supports GET, POST, PUT and DELETE methods. Methods wh
 
 **NOTE**: For any PUT and DELETE requests shown below, you can use POST with `X-HTTP-Method-Override` set to `PUT` or `DELETE` if your web server does not allow the use of PUT and DELETE.
 
+## A special note about DateTime values for PUT and POST
+
+To insert or update date time properties, your date must be in the following format:
+
+`YYYY-MM-DD hh:mm:ss`
+
+Even if your date does not require a time component, you still must specify this part of the datetime string. The easiest thing to do is specify `00:00:00` for the time component in such cases.
+
+The current implementation does not support specifying microsecond precision. Any `MgDateTime` that is parsed from the given string, will not have the microsecond component set.
+
 ## GET Method Options
 
 
