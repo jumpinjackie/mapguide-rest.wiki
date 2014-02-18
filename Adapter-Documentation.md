@@ -130,7 +130,7 @@ A PUT request updates features in the configured data source. To update features
 </UpdateOperation>
 ```
 
-The `<Filter>` element represents an FDO filter of the features whose properties specified in this envelope will be updated with the new values specified within.
+The `<Filter>` element represents an FDO filter of the features whose properties specified in this envelope will be updated with the new values specified within. If you are doing a PUT operation against a single-feature URL, this element is not required as the filter will be inferred from the URL itself.
 
 A successful update will return the following XML response containing the number of features updated by this operation:
 
@@ -155,7 +155,7 @@ DELETE requests are enabled by specifying an empty JSON structure named "DELETE"
 }
 ```
 
-A DELETE request has no XML envelope, it takes a `filter` parameter which is the FDO filter that will determine which features will be deleted.
+A DELETE request has no XML envelope, it takes a `filter` parameter which is the FDO filter that will determine which features will be deleted. If you are doing a DELETE against a single-feature URL, no `filter` parameter is required as it will be inferred from the given URL.
 
 A successful delete operation returns the following XML response, indicating the number of features deleted
 
