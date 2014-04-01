@@ -1,3 +1,5 @@
+**NOTE: For the most comprehensive updated documentation, consult the integrated and interactive API reference that is included in your mapguide-rest installation**
+
 The REST API provides REST-ful access to various parts of the MapGuide API. Below are some example URLs to give you an idea of what is capable with the REST API.
 
 mapguide-rest also provides HTML representations of the various APIs allowing you to "explore" all aspects of the REST API.
