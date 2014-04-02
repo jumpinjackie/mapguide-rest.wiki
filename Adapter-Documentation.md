@@ -37,7 +37,7 @@ The FeatureSetXml adapter supports GET, POST, PUT and DELETE methods. Methods wh
 
 ## Security and access control (IMPORTANT)
 
-Currently, all access will take place under the Anonymous MapGuide user. This includes any POST/PUT/DELETE operations. [For the next release, we will implement necessary controls so that only authorized users can access your published data sources](https://github.com/jumpinjackie/mapguide-rest/issues/43)
+Currently as of the v0.6 release, all access will take place under the Anonymous MapGuide user. This includes any POST/PUT/DELETE operations. [For the next release, we will implement necessary controls so that only authorized users can access your published data sources](https://github.com/jumpinjackie/mapguide-rest/issues/43)
 
 ## A special note about DateTime values for PUT and POST
 
