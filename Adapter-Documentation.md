@@ -35,6 +35,10 @@ The FeatureSetXml adapter supports GET, POST, PUT and DELETE methods. Methods wh
 
 **NOTE**: For any PUT and DELETE requests shown below, you can use POST with `X-HTTP-Method-Override` set to `PUT` or `DELETE` if your web server does not allow the use of PUT and DELETE.
 
+## Security and access control (IMPORTANT)
+
+Currently, all access will take place under the Anonymous MapGuide user. This includes any POST/PUT/DELETE operations. [For the next release, we will implement necessary controls so that only authorized users can access your published data sources](https://github.com/jumpinjackie/mapguide-rest/issues/43)
+
 ## A special note about DateTime values for PUT and POST
 
 To insert or update date time properties, your date must be in the following format:
