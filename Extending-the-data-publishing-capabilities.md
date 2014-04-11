@@ -19,6 +19,8 @@ To support custom representations of your configured data source, you can either
 
 If you require more fine-grained control, then it is best to inherit from `MgRestAdapter` instead.
 
+In order to support automatic API documentation for your adapter, your adapter must also provide a static `GetDocumentor` method that returns an instance of `IAdapterDocumentor`. For simplicity, you can inherit from `MgFeatureRestAdapterDocumentor` which will document request parameters common to all adapters. If your adapter supports additional request parameters for certain methods, override the `GetAdditionalParameters` method and supply your additional request parameters to be documented.
+
 To make this new adapter known to mapguide-rest and your configuration files, edit index.php, require your adapter implementation source and add a line to register your new adapter into the DI container.
 
 ```
@@ -32,6 +34,9 @@ $app->container->MyAdapterName = function() use ($app) {
                              $app->container->AdapterConfig,
                              $app->container->ConfigPath);
 });
+$app->container->MyAdapterNameDoc = function() use ($app) {
+    return MyRestAdapter::GetDocumentor();
+};
 ```
 
 You can now instruct your configured representation to use this adapter
