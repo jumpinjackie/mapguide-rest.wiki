@@ -54,6 +54,31 @@ You can now instruct your configured representation to use this adapter
 
 For an example of a simple read-only REST adapter, check out the source for the [CSV adapter](https://github.com/jumpinjackie/mapguide-rest/blob/master/app/adapters/csvadapter.php)
 
+# Custom Session ID extraction for your adapter
+
+For adapters like the Feature XML adapter, session ids passed via the normal query string or form parameters for `POST` and `PUT` methods are not recognised as these methods only accept XML envelopes for input requests. As such if you want to pass a session ID, you specify the session ID in the actual XML envelope.
+
+The adapter/controller infrastructure by default does not recognise session IDs that are not in a URL path, query string or form parameter. If your custom adapter is expecting session IDs from a different place, you can implement a class that either extends from `MgSessionIDExtractor` or implements `ISessionIDExtractor` and register this class into the DI container using the name of **YourAdapterName**_SessionID_
+
+```
+class MyAdapterNameSessionIDExtractor extends MgSessionIDExtractor {
+    public function TryGetSessionId($app, $method) {
+        //Implement your custom session ID extraction logic.
+        //return null if you can't find the session ID in the expected location
+    }
+}
+```
+
+```
+$app->container->MyAdapterNameSessionID = function() use ($app) {
+    return new MyAdapterNameSessionIDExtractor();
+};
+```
+
+The adapter will automatically check if such a session ID extractor exists during request processing and will use it to perform the custom session ID extraction logic.
+
+The Feature XML adapter implements such an extractor to allow you to pass session IDs in the XML envelope for `POST` or `PUT` requests, negating the need to pass in MapGuide user credentials with the request
+
 # Custom Geometry formatter
 
 By default, output of any geometry property of a model in a template (via the template adapter) will use the WKT representation of the geometry.
