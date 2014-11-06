@@ -5,3 +5,4 @@ Welcome to the mapguide-rest wiki!
 * [Example REST API URLs](REST-API-example-URLs)
 * [Adapter Documentation](Adapter-Documentation)
 * [Extending data publishing](Extending-the-data-publishing-capabilities)
+* [Troubleshooting](Troubleshooting)
