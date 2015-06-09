@@ -221,7 +221,7 @@ Users must define 4 templates to handle the various possible outputs of a templa
 
  * Many: The template to show for multiple features
  * Single: The template to show for a single feature
- * None: The template to show when an individual feature access returns no matching features
+ * None: The template to show when an individual feature access or multiple feature query returns no matching features
  * Error: The template to show when an exception occurs during querying or output processing
 
 ### Smarty template basics
