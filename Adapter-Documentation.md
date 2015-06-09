@@ -212,7 +212,7 @@ The Template adapter provides a user-defined representation of published spatial
  * **Templates**: Specifies the path to the 4 templates used to display the various possible outputs of a template representation. All paths specified are relative to the location of the restcfg.json:
    * **Single**: The path to the template file to use for displaying individual features
    * **Many**: The path to the template file to use for displaying multiple features
-   * **None**: The path to the template file to use for displaying a message when individual feature access returns no matching features
+   * **None**: The path to the template file to use for displaying a message when individual feature access or a multiple feature query returns no matching features
    * **Error**: The path to the template file to use for displaying any exception thrown during querying or output processing
 
 ## Template Design
@@ -316,7 +316,8 @@ Once such a relationship is set up, you can access related data through the `$re
 
 The none template is provided with the following variables:
 
- * `$ID`: Which represents the ID value which none of the features in the configured data source match.
+ * `$single`: Which represents whether this view was shown from a single or multiple feature query. This allows you to customize the content of this view for single and multiple feature queries that return no matches.
+ * `$ID`: Which represents the ID value which none of the features in the configured data source match. This variable is only defined if `$single` is `true`
 
 ### "Error" template notes
 
