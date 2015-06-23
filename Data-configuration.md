@@ -94,6 +94,8 @@ Will return all features whose owner (RNAME) begins with "SCHMITT"
 
 `RNAME LIKE %27SCHMITT%25%27` is the URL-encoded form of `RNAME LIKE 'SCHMITT%'`
 
+**NOTE:** For the security-conscious, note that the string above **is not a SQL WHERE clause, but a FDO filter string**. Filter strings are parsed into an FDO filter expression syntax tree before it is ever translated into SQL in the underlying SQL-capable FDO providers. Attempts to inject any form of SQL into the FDO filter will result in either an exception during the FDO filter parsing step or an inert FDO filter.
+
 ### Individual feature access
 
 All available adapters support individual feature access by providing the ID value as the "filename" of the representation in the URL.
