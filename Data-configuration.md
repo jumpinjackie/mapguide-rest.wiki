@@ -24,7 +24,7 @@ The **Type** property must be set to "MapGuide"
 
 The **FeatureSource** property must be set to the resource ID of the Feature Source that you want to enable REST-ful access to.
 
-The **FeatureClass** property must be set to the specific Feature Class within the feature source that you want to enable REST-ful access to.
+The **FeatureClass** property must be set to the specific Feature Class within the feature source that you want to enable REST-ful access to. For performance, you should use a qualified class name as an unqualified class name will incur an additional schema name walk to get a suitable schema name.
 
 ### Representation
 
