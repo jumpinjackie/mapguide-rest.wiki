@@ -82,6 +82,8 @@ To access the "sewer" data source as XML, the URL is: http://localhost/mapguide/
 
 To access the "property" data source as XML, the URL is: http://localhost/mapguide/rest/data/**property**/.xml
 
+Please note that for security purposes, mapguide-rest will automatically strip off any parent walking parts (..) from the URI part (to prevent any malicious attempts to walk outside of mapguide-rest's designated data directory). Take note of this behavior if you are generating links to such URLs.
+
 # Filtering
 
 By default, the regular extension (eg. /.xml) returns all features from the feature source. You can apply a **MaxCount** setting in the adapter configuration to apply a maximum limit on the number of features that can be returned, but you can apply additional filtering using a **filter** request parameter. The parameter is an encoded FDO filter string.
