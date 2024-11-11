@@ -5,3 +5,11 @@ You've most likely revealed a bug/error in mapguide-rest, but the response is ch
 `chunk=0`
 
 This will turn off chunked responses
+
+## Swagger UI makes requests to routes with path components causes 404 when path component contains one or more url-encoded slash (`/` -> `%2F`)
+
+Edit your `httpd.conf` to allow url-encoded slashes through to `mod_rewrite`
+
+```
+AllowEncodedSlashes NoDecode
+```
